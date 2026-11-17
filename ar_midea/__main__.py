@@ -16,7 +16,7 @@ COMMANDS = {
     "app": "abre o controle na bandeja do Windows (padrão)",
     "configurar": "primeira configuração: acha o ar e pega a chave dele com a sua conta SmartHome",
     "atalho": "cria o atalho na Área de Trabalho",
-    "servidor": "só o servidor do painel, para desenvolvimento (abre no navegador do próprio PC)",
+    "servidor": "só o servidor do widget, para desenvolvimento (abre no navegador do próprio PC)",
 }
 DETACHED_PROCESS, CREATE_NEW_PROCESS_GROUP = 0x00000008, 0x00000200
 
@@ -59,14 +59,14 @@ def serve() -> int:
         print(t("not_configured"))
         return 1
     if already_running():
-        print(f"O Ar Midea já está aberto e servindo o painel em {URL}")
+        print(f"O Ar Midea já está aberto e servindo o widget em {URL}")
         return 0
     try:
         httpd = make_server(Service())
     except OSError:
         print(f"Outro programa está usando a porta do Ar Midea ({URL}). Feche-o e tente de novo.")
         return 1
-    print(f"Painel em {URL} (Ctrl+C para sair)")
+    print(f"Widget em {URL} (Ctrl+C para sair)")
     with contextlib.suppress(KeyboardInterrupt):
         httpd.serve_forever()
     return 0

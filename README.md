@@ -6,21 +6,20 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge" alt="Windows 10 e 11">
-  <img src="https://img.shields.io/badge/Idiomas-8-8A2BE2?style=for-the-badge" alt="8 idiomas">
-  <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-2EA44F?style=for-the-badge" alt="Licença MIT">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xIDFoMTAuNTAwdjEwLjUwMEgxek0xMi41MDAgMUgyM3YxMC41MDBIMTIuNTAwek0xIDEyLjUwMGgxMC41MDBWMjNIMXpNMTIuNTAwIDEyLjUwMEgyM1YyM0gxMi41MDB6Ii8%2BPC9zdmc%2B" alt="Windows 10 e 11">
+  <img src="https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML5-CSS3-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5 e CSS3">
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" width="340" alt="Demonstração do Ar Midea: temperatura, modo, ventilação, oscilação, timer, cores e idioma">
+  <img src="docs/demo-compacto.gif" width="300" align="middle" alt="O widget no dia a dia: ligar, temperatura, modo e oscilação">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/demo-completo.gif" width="300" align="middle" alt="O widget com as funções extras: Turbo, cores e idiomas">
 </p>
 
 ## Sobre o Projeto
 
-O **Ar Midea** é um app para Windows que controla o ar-condicionado pela rede local, sem abrir o app do celular. Um clique no ícone ao lado do relógio abre um painel pequeno, no estilo do Windows 11. Ele tem duas partes:
-
-* **App da bandeja**: feito em Python, conversa com o ar dentro da sua rede (biblioteca `msmart-ng`) e cuida do ícone, do menu e da janela.
-* **Painel**: a tela de controle, feita em HTML, CSS e JavaScript, que aparece na janelinha.
+O **Ar Midea** é um widget para Windows que controla o ar-condicionado pela rede local, sem abrir o app do celular. Ele fica como um ícone ao lado do relógio: um clique abre a janelinha de controle, no estilo do Windows 11, e outro clique fecha.
 
 Feito e testado com um **Midea AI Ecomaster** (split inverter, só frio). Deve funcionar com outros modelos Midea do app SmartHome: os botões aparecem conforme o que cada aparelho informa suportar.
 
@@ -33,19 +32,13 @@ Feito e testado com um **Midea AI Ecomaster** (split inverter, só frio). Deve f
 -   **Funções do aparelho**: Modo AI (ECOMASTER), Turbo, Flash Cool, Brisa indireta, Purificador, limite de potência, visor e autolimpeza.
 -   **Timer**: desliga o ar sozinho depois do tempo escolhido.
 -   **Informações ao vivo**: temperatura ambiente, consumo em watts e avisos do aparelho.
--   **Cara de Windows**: segue o tema claro/escuro e a cor de destaque do sistema, ou a cor que você escolher para o painel e para o ícone.
+-   **Cara de Windows**: segue o tema claro/escuro e a cor de destaque do sistema, ou a cor que você escolher para o widget e para o ícone.
 -   **8 idiomas**: português, inglês, espanhol, francês, alemão, italiano, japonês e chinês.
 -   **Sempre à mão**: mora na bandeja e pode iniciar junto com o Windows.
 
 ---
 
 ## Demonstrações
-
-### **Painel na bandeja**
-<p align="center"><img src="docs/painel.png" width="320" alt="Painel com temperatura, modo, ventilação, oscilação e Modo AI"></p>
-
-### **Funções extras**
-<p align="center"><img src="docs/funcoes.png" width="320" alt="Painel com as funções extras abertas"></p>
 
 ### **Cores**
 <p align="center"><img src="docs/cores.png" width="320" alt="Seletor de cores com os campos #, RGB e HSL"></p>
@@ -59,8 +52,8 @@ Feito e testado com um **Midea AI Ecomaster** (split inverter, só frio). Deve f
 
 | Componente | Tecnologias Utilizadas |
 | :--- | :--- |
-| **App da bandeja** | Python 3.11+, msmart-ng (protocolo local da Midea), pystray, pywebview, Pillow |
-| **Painel** | HTML, CSS e JavaScript puros, ícones Lucide |
+| **App** | Python 3.11+, msmart-ng (protocolo local da Midea), pystray, pywebview, Pillow |
+| **Interface** | HTML, CSS e JavaScript puros, ícones Lucide |
 
 ---
 
@@ -77,7 +70,7 @@ Feito e testado com um **Midea AI Ecomaster** (split inverter, só frio). Deve f
 
 1.  **Instale o app** (abra o PowerShell ou o Prompt de Comando):
     ```bash
-    pip install git+https://github.com/SEU-USUARIO/ar-midea.git
+    pip install git+https://github.com/cauamapurunga/midea-ai-ecomaster-controller.git
     ```
 
 2.  **Ligue o app ao seu ar** (só na primeira vez):
@@ -98,7 +91,7 @@ Para ter o atalho na Área de Trabalho, rode também `ar-midea atalho`.
 
 ### Uso
 
-No dia a dia é só o atalho **Ar Midea**, ou marcar "Iniciar com o Windows" no menu do ícone. Clique no ícone abre e fecha o painel; botão direito abre o menu.
+No dia a dia é só o atalho **Ar Midea**, ou marcar "Iniciar com o Windows" no menu do ícone. Clique no ícone abre e fecha o widget; botão direito abre o menu.
 
 | Comando | O que faz |
 | :--- | :--- |
@@ -112,7 +105,7 @@ No dia a dia é só o atalho **Ar Midea**, ou marcar "Iniciar com o Windows" no 
 ## Personalização
 
 -   **Idioma**: botão `PT` ao lado do sininho. Sem escolha, usa o idioma do Windows.
--   **Cores**: abra as funções extras (seta no rodapé) e clique na paleta. Dá para usar a cor do Windows, uma das cores prontas ou qualquer outra, e separar a cor do painel da cor do ícone.
+-   **Cores**: abra as funções extras (seta no rodapé) e clique na paleta. Dá para usar a cor do Windows, uma das cores prontas ou qualquer outra, e separar a cor do widget da cor do ícone.
 -   **Imagens**: para trocar a foto do aparelho ou o logo, coloque arquivos `unit-on`, `unit-off` e `logo` (`.png`, `.webp` ou `.svg`) em `%LOCALAPPDATA%\ArMidea\img`.
 -   **Aletas laterais**: no AI Ecomaster elas são manuais, então os controles ficam escondidos. Se o seu aparelho tem motor nelas, coloque `"horizontal_vanes": true` em `%LOCALAPPDATA%\ArMidea\prefs.json`.
 
@@ -145,19 +138,17 @@ No dia a dia é só o atalho **Ar Midea**, ou marcar "Iniciar com o Windows" no 
 ## Desenvolvimento
 
 ```bash
-git clone https://github.com/SEU-USUARIO/ar-midea.git
-cd ar-midea
+git clone https://github.com/cauamapurunga/midea-ai-ecomaster-controller.git
+cd midea-ai-ecomaster-controller
 pip install -e .
 python -m unittest discover -s tests
 ```
 
 | Pasta | Conteúdo |
 | :--- | :--- |
-| `ar_midea/` | App da bandeja: `aircon.py` (comandos do ar), `pairing.py` (configuração), `server.py` (servidor local), `tray.py` (ícone e janela), `i18n.py` (textos) |
-| `ar_midea/web/` | Painel: `index.html`, `style.css`, `app.js`, `i18n.js`, `colorpicker.js`, `icons.js` |
+| `ar_midea/` | O app: `aircon.py` (comandos do ar), `pairing.py` (configuração), `server.py` (ponte entre o widget e o Python), `tray.py` (ícone e janela), `settings.py` e `store.py` (preferências), `i18n.py` (textos), `win32.py` e `wintheme.py` (integração com o Windows) |
+| `ar_midea/web/` | A interface do widget: `index.html`, `style.css`, `app.js`, `i18n.js`, `colorpicker.js`, `icons.js` |
 | `tests/` | Testes automáticos (não tocam na rede) |
-
-`ar-midea servidor` abre só o painel em `http://127.0.0.1:8765`, para mexer nele com as ferramentas do navegador.
 
 ---
 
