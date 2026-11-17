@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ar-midea"
+version = "1.0.0"
+description = "Controle de ar-condicionado Midea pela bandeja do Windows, direto pela rede local."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["msmart-ng>=2026.11.0", "pystray>=0.19.5", "pillow>=10.0", "pywebview>=5.0"]
+
+[project.scripts]
+ar-midea = "ar_midea.__main__:main"
+
+[tool.setuptools]
+packages = ["ar_midea"]
+
+[tool.setuptools.package-data]
+ar_midea = ["web/*", "web/img/*"]
+
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"ar_midea/i18n.py" = ["E501"]  # tabela de textos: uma frase por linha, mesmo as compridas

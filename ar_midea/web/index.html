@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ar Midea</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Os textos vêm de i18n.js: data-text preenche o conteúdo e data-tip, a dica do elemento. -->
+  <main class="card" id="card">
+    <header>
+      <div class="room"><span data-text="room"></span> <b id="indoor">--</b></div>
+      <div class="header-buttons">
+        <button id="language" data-tip="languageTip"></button>
+        <button id="beep"></button>
+        <button id="power" data-tip="powerTip"></button>
+      </div>
+    </header>
+
+    <div class="hero" aria-hidden="true">
+      <!-- A imagem do aparelho ocupa 760x310; as linhas de ar saem por baixo dela. -->
+      <svg viewBox="0 0 760 480">
+        <defs>
+          <linearGradient id="air-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="270" x2="0" y2="478">
+            <stop offset="0" style="stop-color:var(--air)" stop-opacity="1"/>
+            <stop offset=".55" style="stop-color:var(--air)" stop-opacity=".6"/>
+            <stop offset="1" style="stop-color:var(--air)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="air"><g class="sway-h"><g class="sway-v" id="air-lines"></g></g></g>
+        <image id="unit-off" href="/img/unit-off" width="760" height="310"/>
+        <image id="unit-on" href="/img/unit-on" width="760" height="310"/>
+      </svg>
+    </div>
+
+    <div class="temp needon">
+      <button id="colder" data-tip="colderTip">−</button>
+      <output><span id="target">--</span><small>°C</small></output>
+      <button id="warmer" data-tip="warmerTip">+</button>
+    </div>
+
+    <div class="grid needon" id="main"></div>
+    <div class="grid" id="more"></div>
+    <div id="info"></div>
+
+    <footer>
+      <div id="status" class="sync"><i></i><span></span></div>
+      <span id="watts"></span>
+      <button id="expand" data-tip="moreTip"></button>
+    </footer>
+  </main>
+
+  <div id="menu"></div>
+  <div id="colors"></div>
+  <div id="toast" role="status"></div>
+
+  <script src="/icons.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/colorpicker.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
