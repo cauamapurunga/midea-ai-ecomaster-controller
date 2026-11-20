@@ -23,7 +23,7 @@ def _color(value: Any) -> str | None:
 
 
 def _language(value: Any) -> str | None:
-    """Código de idioma como "pt-BR", ou None para acompanhar o idioma do Windows."""
+    """Código de idioma como "pt-BR", ou None para usar inglês."""
     if value is None:
         return None
     if not LANGUAGE.fullmatch(str(value)):

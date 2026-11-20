@@ -5,9 +5,6 @@ Os códigos de idioma são os mesmos de web/i18n.js (textos do painel).
 
 from __future__ import annotations
 
-import ctypes
-import locale
-
 from . import store
 
 FALLBACK = "en"
@@ -28,7 +25,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "setup_step_login": "[2/3] Conta do app SmartHome (a senha é usada só agora e não fica guardada)",
         "setup_login_note": "      Quem entra no app pelo Google ou Apple precisa antes criar uma senha nele.",
         "setup_email": "      E-mail: ",
-        "setup_password": "      Senha (não aparece enquanto você digita): ",
+        "setup_password": "      Senha: ",
         "setup_required": "      E-mail e senha são obrigatórios.",
         "setup_signing_in": "      Entrando…",
         "setup_step_key": "[3/3] Pegando a chave do aparelho…",
@@ -48,6 +45,9 @@ TEXTS: dict[str, dict[str, str]] = {
                           "    ar-midea configurar",
         "opened": "Ar Midea aberto na bandeja, ao lado do relógio.",
         "shortcut_created": "Atalho criado: {path}",
+        "server_running": "O Ar Midea já está servindo o painel em {url}.",
+        "server_busy": "Outro programa está usando o endereço {url}. Feche-o e tente de novo.",
+        "server_started": "Painel em {url} (Ctrl+C para sair)",
     },
     "en": {
         "open": "Open control", "turn_on": "Turn the AC on", "turn_off": "Turn the AC off",
@@ -64,7 +64,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "setup_step_login": "[2/3] SmartHome app account (the password is used once and never stored)",
         "setup_login_note": "      If you sign in to the app with Google or Apple, create a password in the app first.",
         "setup_email": "      E-mail: ",
-        "setup_password": "      Password (hidden while you type): ",
+        "setup_password": "      Password: ",
         "setup_required": "      E-mail and password are required.",
         "setup_signing_in": "      Signing in…",
         "setup_step_key": "[3/3] Getting the unit's key…",
@@ -81,9 +81,12 @@ TEXTS: dict[str, dict[str, str]] = {
         "port_busy": "Another program is using port {port}, so Ar Midea cannot start.\n\n"
                      "Close that program (for example a \"python -m http.server {port}\") and open Ar Midea again.",
         "not_configured": "The air conditioner is not set up yet.\n\nOpen a terminal and run:\n\n"
-                          "    ar-midea configurar",
+                          "    ar-midea setup",
         "opened": "Ar Midea is open in the system tray, next to the clock.",
         "shortcut_created": "Shortcut created: {path}",
+        "server_running": "Ar Midea is already serving the widget at {url}.",
+        "server_busy": "Another program is using {url}. Close it and try again.",
+        "server_started": "Widget at {url} (Ctrl+C to exit)",
     },
     "es": {
         "open": "Abrir control", "turn_on": "Encender el aire", "turn_off": "Apagar el aire",
@@ -100,7 +103,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "setup_step_login": "[2/3] Cuenta de la app SmartHome (la contraseña se usa solo ahora y no se guarda)",
         "setup_login_note": "      Si entras en la app con Google o Apple, primero crea una contraseña en ella.",
         "setup_email": "      Correo: ",
-        "setup_password": "      Contraseña (no se ve mientras escribes): ",
+        "setup_password": "      Contraseña: ",
         "setup_required": "      El correo y la contraseña son obligatorios.",
         "setup_signing_in": "      Entrando…",
         "setup_step_key": "[3/3] Obteniendo la clave del equipo…",
@@ -130,7 +133,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "setup_step_login": "[2/3] Compte de l'appli SmartHome (le mot de passe sert une seule fois et n'est pas conservé)",
         "setup_login_note": "      Si vous vous connectez à l'appli avec Google ou Apple, créez d'abord un mot de passe dans l'appli.",
         "setup_email": "      E-mail : ",
-        "setup_password": "      Mot de passe (masqué pendant la saisie) : ",
+        "setup_password": "      Mot de passe : ",
         "setup_required": "      L'e-mail et le mot de passe sont obligatoires.",
         "setup_signing_in": "      Connexion…",
         "setup_step_key": "[3/3] Récupération de la clé de l'appareil…",
@@ -160,7 +163,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "setup_step_login": "[2/3] Konto der SmartHome-App (das Passwort wird nur jetzt benutzt und nicht gespeichert)",
         "setup_login_note": "      Wer sich in der App mit Google oder Apple anmeldet, muss dort zuerst ein Passwort anlegen.",
         "setup_email": "      E-Mail: ",
-        "setup_password": "      Passwort (bleibt beim Tippen unsichtbar): ",
+        "setup_password": "      Passwort: ",
         "setup_required": "      E-Mail und Passwort sind erforderlich.",
         "setup_signing_in": "      Anmeldung…",
         "setup_step_key": "[3/3] Hole den Schlüssel des Geräts…",
@@ -190,7 +193,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "setup_step_login": "[2/3] Account dell'app SmartHome (la password si usa solo adesso e non viene salvata)",
         "setup_login_note": "      Se accedi all'app con Google o Apple, crea prima una password nell'app.",
         "setup_email": "      E-mail: ",
-        "setup_password": "      Password (non si vede mentre scrivi): ",
+        "setup_password": "      Password: ",
         "setup_required": "      E-mail e password sono obbligatorie.",
         "setup_signing_in": "      Accesso…",
         "setup_step_key": "[3/3] Recupero della chiave dell'unità…",
@@ -232,16 +235,9 @@ def resolve(wanted: str | None) -> str:
     return FALLBACK
 
 
-def system_language() -> str | None:
-    try:
-        return locale.windows_locale.get(ctypes.windll.kernel32.GetUserDefaultUILanguage())
-    except AttributeError:  # fora do Windows
-        return locale.getlocale()[0]
-
-
 def language() -> str:
-    """O idioma escolhido no painel ou, se nenhum, o do Windows."""
-    return resolve(store.pref("lang") or system_language())
+    """O idioma escolhido no painel ou, se nenhum, inglês."""
+    return resolve(store.pref("lang"))
 
 
 def t(key: str, **values: object) -> str:

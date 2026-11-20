@@ -2,9 +2,10 @@
 # cria o atalho na Área de Trabalho e abre o app.
 #
 # O jeito mais simples é dar dois cliques em "instalar.bat", na pasta do projeto.
-# Pelo PowerShell:  powershell -ExecutionPolicy Bypass -File scripts\instalar.ps1 [-SemAtalho]
+# Pelo PowerShell:  powershell -ExecutionPolicy Bypass -File scripts\instalar.ps1 [-NoShortcut] [-Language pt]
 param(
-    [switch]$SemAtalho  # não cria atalho nem abre o app (útil para testar a instalação)
+    [Alias("SemAtalho")][switch]$NoShortcut,
+    [ValidateSet("en", "pt")][string]$Language = "en"
 )
 
 $ErrorActionPreference = "Stop"
@@ -12,8 +13,7 @@ $root = Split-Path $PSScriptRoot -Parent
 $venvPython = Join-Path $root "venv\Scripts\python.exe"
 Set-Location $root
 
-# Mensagens em português para Windows em português; em inglês para os demais.
-# (A configuração do ar, feita pelo Python, tem mais idiomas: ver ar_midea/i18n.py.)
+# Mensagens do instalador. O configurador usa a preferência do app (ver ar_midea/i18n.py).
 $texts = @{
     pt = @{
         start    = "Instalando o Ar Midea em {0}"
@@ -34,13 +34,13 @@ $texts = @{
         venvFail = "Could not create the Python environment (venv folder)."
         deps     = "Downloading dependencies (about a minute)..."
         depsFail = "Could not download the dependencies. Check your internet connection and run the installer again."
-        already  = "The air conditioner is already set up. To redo it: venv\Scripts\python.exe -m ar_midea configurar"
+        already  = "The air conditioner is already set up. To redo it: venv\Scripts\python.exe -m ar_midea setup"
         linkFail = "Could not create the Desktop shortcut."
         noLink   = "Installation finished (no shortcut)."
         done     = "All set! Ar Midea is open in the system tray, next to the clock.`nNext time, use the 'Ar Midea' shortcut on the Desktop."
     }
 }
-$T = if ((Get-UICulture).Name -like "pt*") { $texts.pt } else { $texts.en }
+$T = $texts[$Language]
 
 function Stop-WithMessage([string]$message) {
     Write-Host ""
@@ -90,17 +90,17 @@ if (Test-Path $cred) {
     Write-Host $T.already
 } else {
     Write-Host ""
-    & $venvPython -m ar_midea configurar   # explica o próprio erro, no idioma do Windows
+    & $venvPython -m ar_midea setup
     if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 
-if ($SemAtalho) {
+if ($NoShortcut) {
     Write-Host ""
     Write-Host $T.noLink -ForegroundColor Green
     exit 0
 }
 
-& $venvPython -m ar_midea atalho | Out-Null
+& $venvPython -m ar_midea shortcut | Out-Null
 if ($LASTEXITCODE -ne 0) { Stop-WithMessage $T.linkFail }
 Start-Process -FilePath (Join-Path $root "venv\Scripts\pythonw.exe") -ArgumentList "-m", "ar_midea" -WorkingDirectory $root
 Write-Host ""

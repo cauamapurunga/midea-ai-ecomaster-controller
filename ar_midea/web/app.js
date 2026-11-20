@@ -121,7 +121,7 @@ function applySettings(fresh) {
   settingsSignature = signature;
   root.dataset.theme = settings.dark ? "dark" : "light";
   showAccent(settings.accent_app || windowsAccent());
-  language = resolveLanguage(settings.lang || navigator.language);
+  language = resolveLanguage(settings.lang);
   root.lang = language;
   translatePage();
   render();

@@ -3,6 +3,7 @@
 import re
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from ar_midea import i18n
 
@@ -10,6 +11,11 @@ WEB_TEXTS = Path(__file__).resolve().parent.parent / "ar_midea" / "web" / "i18n.
 
 
 class LanguagesTest(unittest.TestCase):
+    def test_defaults_to_english_and_respects_a_saved_language(self) -> None:
+        for preference, expected in ((None, "en"), ("pt-BR", "pt-BR")):
+            with self.subTest(preference=preference), mock.patch.object(i18n.store, "pref", return_value=preference):
+                self.assertEqual(i18n.language(), expected)
+
     def test_resolves_to_the_closest_language(self) -> None:
         self.assertEqual(i18n.resolve("pt-BR"), "pt-BR")
         self.assertEqual(i18n.resolve("pt_PT"), "pt-BR")

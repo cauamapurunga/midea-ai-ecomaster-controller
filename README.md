@@ -75,7 +75,7 @@ Feito e testado com um **Midea AI Ecomaster** (split inverter, só frio). Deve f
 
 2.  **Ligue o app ao seu ar** (só na primeira vez):
     ```bash
-    ar-midea configurar
+    ar-midea setup
     ```
     Ele procura o ar na rede e pede o e-mail e a senha do SmartHome. A senha é usada uma única vez, para buscar a chave do seu aparelho, e **não fica guardada**.
 
@@ -85,7 +85,7 @@ Feito e testado com um **Midea AI Ecomaster** (split inverter, só frio). Deve f
     ```
     O ícone aparece na bandeja, ao lado do relógio.
 
-Para ter o atalho na Área de Trabalho, rode também `ar-midea atalho`.
+Para ter o atalho na Área de Trabalho, rode também `ar-midea shortcut`.
 
 > **Prefere dois cliques?** Baixe o projeto (botão **Code → Download ZIP**), extraia e abra o `instalar.bat`. Ele faz esses mesmos passos sozinho e já cria o atalho.
 
@@ -96,15 +96,15 @@ No dia a dia é só o atalho **Ar Midea**, ou marcar "Iniciar com o Windows" no 
 | Comando | O que faz |
 | :--- | :--- |
 | `ar-midea` | Abre o app na bandeja |
-| `ar-midea configurar` | Refaz a configuração (trocou de ar ou de roteador) |
-| `ar-midea atalho` | Cria o atalho na Área de Trabalho |
+| `ar-midea setup` | Refaz a configuração (trocou de ar ou de roteador) |
+| `ar-midea shortcut` | Cria o atalho na Área de Trabalho |
 | `pip uninstall ar-midea` | Remove o app |
 
 ---
 
 ## Personalização
 
--   **Idioma**: botão `PT` ao lado do sininho. Sem escolha, usa o idioma do Windows.
+-   **Idioma**: inglês por padrão. Clique no botão de idioma ao lado do sininho para mudar o idioma do painel, da bandeja e da configuração.
 -   **Cores**: abra as funções extras (seta no rodapé) e clique na paleta. Dá para usar a cor do Windows, uma das cores prontas ou qualquer outra, e separar a cor do widget da cor do ícone.
 -   **Imagens**: para trocar a foto do aparelho ou o logo, coloque arquivos `unit-on`, `unit-off` e `logo` (`.png`, `.webp` ou `.svg`) em `%LOCALAPPDATA%\ArMidea\img`.
 -   **Aletas laterais**: no AI Ecomaster elas são manuais, então os controles ficam escondidos. Se o seu aparelho tem motor nelas, coloque `"horizontal_vanes": true` em `%LOCALAPPDATA%\ArMidea\prefs.json`.

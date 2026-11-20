@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,6 +32,33 @@ class ExplainTest(unittest.TestCase):
                 self.assertEqual((explained.key, explained.retry), (key, retry))
 
 
+class DiscoveryTest(unittest.IsolatedAsyncioTestCase):
+    async def test_tries_local_subnets_when_general_broadcast_finds_no_air_conditioner(self) -> None:
+        other_device = SimpleNamespace(type=0xDB)
+        with (
+            mock.patch.object(pairing.Discover, "discover", return_value=[other_device]) as broadcast,
+            mock.patch.object(pairing, "local_responders", return_value=[DEVICE.ip]) as local,
+            mock.patch.object(pairing.Discover, "discover_single", return_value=DEVICE) as direct,
+        ):
+            self.assertIs(await pairing.find_device(None), DEVICE)
+        broadcast.assert_awaited_once_with(auto_connect=False)
+        local.assert_awaited_once_with()
+        direct.assert_awaited_once_with(DEVICE.ip, auto_connect=False, timeout=2)
+
+
+@unittest.skipUnless(sys.platform == "win32", "requer o console do Windows")
+class PasswordTest(unittest.TestCase):
+    def test_masks_typing_and_erases_a_mask_on_backspace(self) -> None:
+        stdin = mock.Mock(isatty=mock.Mock(return_value=True))
+        with (
+            mock.patch("sys.stdin", stdin),
+            mock.patch("msvcrt.getwch", side_effect=["\b", "a", "x", "\b", "à", " ", "\r"]),
+            mock.patch("msvcrt.putwch") as echo,
+        ):
+            self.assertEqual(pairing.read_password("Senha: "), "aà ")
+        self.assertEqual("".join(call.args[0] for call in echo.call_args_list), "Senha: **\b \b**\r\n")
+
+
 class SetupFlowTest(unittest.TestCase):
     def setUp(self) -> None:
         folder = tempfile.TemporaryDirectory()
@@ -54,7 +82,7 @@ class SetupFlowTest(unittest.TestCase):
             mock.patch.object(pairing, "find_device", self.find),
             mock.patch.object(pairing, "fetch_key", self.fetch),
             mock.patch("builtins.input", side_effect=typed),
-            mock.patch("getpass.getpass", return_value="segredo"),
+            mock.patch.object(pairing, "read_password", return_value="segredo"),
             contextlib.redirect_stdout(io.StringIO()),
         ):
             return pairing.main(ip)
